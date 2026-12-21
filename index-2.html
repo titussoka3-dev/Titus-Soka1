@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - TITUS ELECTRONICS | Titus Soka, Zomba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;padding:20px}
+.logo{text-align:center;margin-top:20px}
+.logo h1{font-size:36px}.logo span{color:#25D366}
+.logo p{font-size:13px;opacity:.7;margin-top:5px}
+.box{background:#fff;color:#000;border-radius:20px;padding:20px;margin-top:25px}
+.box h2{text-align:center;margin-bottom:15px}
+.box input{width:100%;padding:13px;margin-bottom:12px;border-radius:12px;border:1px solid #ccc;font-size:15px}
+.box button{width:100%;padding:14px;border:none;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
+.login-btn{background:#000;color:#fff}
+.signup-btn{background:#25D366;color:#fff;margin-top:10px}
+.hide{display:none}
+.error{color:red;text-align:center;margin-bottom:10px;font-size:13px}
+#welcome{text-align:center;margin-top:30px}
+#welcome button{background:#25D366;color:#fff;border:none;padding:14px 25px;border-radius:25px;font-weight:bold;margin-top:15px}
+.call-btn{display:block;text-align:center;background:#fff;color:#000;padding:12px;border-radius:25px;margin-top:20px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="logo">
+<h1>TITUS <span>ELECTRONICS</span></h1>
+<p>Owner: Titus Soka • Zomba, Malawi<br>WhatsApp: 0997570761</p>
+</div>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+<h2>Login 🔐</h2>
+<p class="error" id="loginError"></p>
+<input id="loginPhone" placeholder="Phone Number e.g. 0997570761" value="">
+<input type="password" id="loginPass" placeholder="Password">
+<button class="login-btn" onclick="login()">LOGIN</button>
+<button class="signup-btn" onclick="showSignup()">Create New Account</button>
+<p style="text-align:center;margin-top:12px;font-size:12px;color:#888">Owner: 0997570761 / titus123</p>
+</div>
+
+<!-- SIGNUP -->
+<div class="box hide" id="signupBox">
+<h2>Create Account 📝</h2>
+<p class="error" id="signupError"></p>
+<input id="signName" placeholder="Full Name e.g. John Phiri">
+<input id="signPhone" placeholder="Phone Number e.g. 088...">
+<input type="password" id="signPass" placeholder="Create Password (min 4)">
+<button class="signup-btn" onclick="signup()">SIGN UP</button>
+<p style="text-align:center;margin-top:12px;cursor:pointer" onclick="showLogin()">Already have account? <b>Login here</b></p>
+</div>
+
+<!-- WELCOME -->
+<div id="welcome" class="hide">
+<h2 id="welcomeText"></h2>
+<p id="welcomeRole"></p>
+<p style="margin-top:10px;font-size:13px;opacity:.8">Titus Soka • Zomba • 0997570761</p>
+<button onclick="goToShop()">Go To Shop →</button><br><br>
+<button onclick="logout()" style="background:red">Logout</button>
+</div>
+
+<a class="call-btn" href="https://wa.me/265997570761">💬 WhatsApp Titus: 0997570761</a>
+<a class="call-btn" href="tel:0997570761">📞 Call Titus: 0997570761</a>
+
+<script>
+// ===== TITUS SOKA - ZOMBA - 0997570761 =====
+let owner = {name:"Titus Soka", phone:"0997570761", pass:"titus123", role:"Owner / Admin 👑 - Zomba"};
+let whatsappNumber = "265997570761";
+
+if(localStorage.getItem("titusUser")){
+  let u = JSON.parse(localStorage.getItem("titusUser"));
+  showWelcome(u.name, u.role || "Customer");
+}
+function showSignup(){document.getElementById("loginBox").classList.add("hide");document.getElementById("signupBox").classList.remove("hide");}
+function showLogin(){document.getElementById("signupBox").classList.add("hide");document.getElementById("loginBox").classList.remove("hide");}
+
+function signup(){
+  let name=document.getElementById("signName").value;
+  let phone=document.getElementById("signPhone").value;
+  let pass=document.getElementById("signPass").value;
+  if(!name||!phone||!pass){document.getElementById("signupError").innerText="Fill all fields!";return;}
+  if(pass.length<4){document.getElementById("signupError").innerText="Password must be 4+!";return;}
+  let user={name:name,phone:phone,pass:pass,role:"Customer - Zomba"};
+  localStorage.setItem("user_"+phone, JSON.stringify(user));
+  localStorage.setItem("titusUser", JSON.stringify(user));
+  showWelcome(name,"Customer - Zomba");
+}
+function login(){
+  let phone=document.getElementById("loginPhone").value;
+  let pass=document.getElementById("loginPass").value;
+  // Owner login - Titus Soka
+  if(phone==="0997570761" && pass==="titus123"){
+    localStorage.setItem("titusUser", JSON.stringify(owner));
+    showWelcome("Titus Soka","Owner / Admin 👑 - Zomba");
+    return;
+  }
+  let saved=localStorage.getItem("user_"+phone);
+  if(!saved){document.getElementById("loginError").innerText="Account not found! Sign Up first.";return;}
+  let user=JSON.parse(saved);
+  if(user.pass!==pass){document.getElementById("loginError").innerText="Wrong password!";return;}
+  localStorage.setItem("titusUser", JSON.stringify(user));
+  showWelcome(user.name,"Customer - Zomba");
+}
+function showWelcome(name,role){
+  document.getElementById("loginBox").classList.add("hide");
+  document.getElementById("signupBox").classList.add("hide");
+  document.getElementById("welcome").classList.remove("hide");
+  document.getElementById("welcomeText").innerText="Welcome, "+name+" 👋";
+  document.getElementById("welcomeRole").innerText=role;
+}
+function logout(){localStorage.removeItem("titusUser");location.reload();}
+function goToShop(){window.location.href="index.html";}
+</script>
+</body>
+</html>
+<h2>TITUS ELECTRONICS - Calculator</h2>
+<p>Owner: Titus Soka • Zomba • 0997570761</p>
+
+<input id="price" placeholder="Price e.g. 950000" type="number"><br><br>
+<input id="qty" placeholder="Quantity e.g. 2" type="number"><br><br>
+<input id="paid" placeholder="Customer Paid e.g. 2000000" type="number"><br><br>
+
+<button onclick="calculate()">Calculate Total</button>
+<h3 id="result"></h3>
+
+<script>
+function calculate(){
+  let price = Number(document.getElementById("price").value);
+  let qty = Number(document.getElementById("qty").value);
+  let paid = Number(document.getElementById("paid").value);
+
+  let total = price * qty;
+  let change = paid - total;
+  let delivery = 0;
+
+  // Free delivery in Zomba Town, 5000 outside
+  // You can change this
+
+  document.getElementById("result").innerHTML = 
+    "Total: MK " + total.toLocaleString() + "<br>" +
+    "Paid: MK " + paid.toLocaleString() + "<br>" +
+    "Change: MK " + change.toLocaleString();
+}
+</script>
